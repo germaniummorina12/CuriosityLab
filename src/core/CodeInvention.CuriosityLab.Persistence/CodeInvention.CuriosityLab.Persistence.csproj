@@ -9,11 +9,13 @@
   <ItemGroup>
     <None Remove="Seeds\contactTypes.json" />
     <None Remove="Seeds\roles.json" />
+    <None Remove="Seeds\templates.json" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Seeds\contactTypes.json" />
     <EmbeddedResource Include="Seeds\roles.json" />
+    <EmbeddedResource Include="Seeds\templates.json" />
   </ItemGroup>
 
   <ItemGroup>

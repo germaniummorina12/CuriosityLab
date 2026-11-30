@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Notifications;
 using CodeInvention.CuriosityLab.Domain.Entities;
 using CodeInvention.CuriosityLab.Domain.Enums;
 using FluentValidation;
@@ -8,7 +9,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
 {
     public class Add
     {
-        public record Command(string name, string email, int? age) : IRequest
+        public record Command(string name, string email, int? age, string city, string street, string postalCode) : IRequest
         {
             public User ToEntity() => new User
             {
@@ -22,16 +23,27 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
                         ContactTypeId = (int)ContactTypeEnum.Email,
                         Value = email
                     }
+                },
+                Addresses =
+                {
+                    new Address
+                    {
+                        City = city,
+                        Street = street,
+                        PostalCode = postalCode
+                    }
                 }
             };
         }
+
         public class CommandHandler : IRequestHandler<Command>
         {
             private readonly IApplicationDbContext _context;
-
-            public CommandHandler(IApplicationDbContext context)
+            private readonly IMediator _mediator;
+            public CommandHandler(IApplicationDbContext context, IMediator mediator)
             {
                 _context = context ?? throw new ArgumentNullException(nameof(context));
+                _mediator = mediator;
             }
 
             public async Task Handle(Command request, CancellationToken cancellationToken)
@@ -39,6 +51,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
                 var user = request.ToEntity();
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync(cancellationToken);
+                await _mediator.Publish(new SendEmailNotification.Notification(user.Id, request.email, "", user.Name), cancellationToken);
             }
         }
         public class CommandValidator : AbstractValidator<Command>

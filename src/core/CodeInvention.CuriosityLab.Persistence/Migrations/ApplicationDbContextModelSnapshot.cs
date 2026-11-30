@@ -182,6 +182,38 @@ namespace CodeInvention.CuriosityLab.Persistence.Migrations
                     b.ToTable("Roles", (string)null);
                 });
 
+            modelBuilder.Entity("CodeInvention.CuriosityLab.Domain.Entities.Template", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("Id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("Body");
+
+                    b.Property<string>("Color")
+                        .HasColumnType("text")
+                        .HasColumnName("Color");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("Name");
+
+                    b.Property<string>("Subject")
+                        .HasColumnType("text")
+                        .HasColumnName("Subject");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Templates", (string)null);
+                });
+
             modelBuilder.Entity("CodeInvention.CuriosityLab.Domain.Entities.User", b =>
                 {
                     b.Property<int>("Id")
