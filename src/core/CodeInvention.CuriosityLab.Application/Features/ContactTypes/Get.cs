@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.ContactTypes
 {
     public class Get
     {
-        public record Query() : IRequest<IEnumerable<Response>>;
+        public record Query(int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,16 +17,24 @@ namespace CodeInvention.CuriosityLab.Application.Features.ContactTypes
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var contacts = await _context.ContactTypes
-                    .Select(contactType => new Response(contactType.Id, contactType.Name))
-                    .ToListAsync(cancellationToken);
+                var rowsToSkip = request.page * request.size;
 
-                return contacts;
+                var contactTypes = _context.ContactTypes
+                    .AsNoTracking()
+                    .Select(contactType => new ContactTypeResponse(contactType.Id, contactType.Name));
+
+                var total = await contactTypes.CountAsync(cancellationToken);
+                var result = await contactTypes.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
 
-        public record Response(int id, string name);
+        public record Response(int total, int page, int size, List<ContactTypeResponse> contactTypes);
+        public record ContactTypeResponse(int id, string name);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
 using Microsoft.AspNetCore.Mvc;
 using CodeInvention.CuriosityLab.Application.Features.ContactTypes;
+using CodeInvention.CuriosityLab.Domain.Enums;
 
 namespace CodeInvention.CuriosityLab.Web.API.Controllers
 {
@@ -8,9 +9,9 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
     public class ContactTypesController : BaseController
     {
         [HttpGet]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new Get.Query());
+            var result = await Mediator.Send(new Get.Query(page, size));
             return Ok(result);
         }
     }

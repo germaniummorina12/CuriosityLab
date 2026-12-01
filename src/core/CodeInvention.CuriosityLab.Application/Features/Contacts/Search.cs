@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
 {
     public class Search
     {
-        public record Query(string value) : IRequest<IEnumerable<Response>>;
+        public record Query(string value, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,16 +17,24 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var contacts = await _context.Contacts
-                    .Where(contact => contact.Value.ToLower().Contains(request.value.ToLower()))
-                    .Select(contact => new Response(contact.Id, contact.Value))
-                    .ToListAsync(cancellationToken);
+                var rowsToSkip = request.page * request.size;
 
-                return contacts;
+                var contacts = _context.Contacts
+                    .AsNoTracking()
+                    .Where(contact => contact.Value.ToLower().Contains(request.value.ToLower()))
+                    .Select(contact => new ContactResponse(contact.Id, contact.Value));
+
+                var total = await contacts.CountAsync(cancellationToken);
+                var result = await contacts.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(int id, string value);
+        public record Response(int total, int page, int size, List<ContactResponse> contacts);
+        public record ContactResponse(int id, string value);
     }
 }

@@ -5,9 +5,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
 {
     public class Get
     {
-        public record Query() : IRequest<IEnumerable<Response>>;
+        public record Query(int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -16,20 +16,23 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var roles = await _context.Roles
-                    .Select(roles => new Response(roles.Name))
-                    .ToListAsync(cancellationToken);
+                var rowsToSkip = request.page * request.size;
 
-                if(roles == null)
-                {
-                    throw new ArgumentNullException(nameof(roles));
-                }
+                var roles = _context.Roles
+                    .AsNoTracking()
+                    .Select(role => new RoleResponse(role.Name));
 
-                return roles;
+                var total = await roles.CountAsync(cancellationToken);
+                var result = await roles.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(string name);
+        public record Response(int total, int page, int size, List<RoleResponse> roles);
+        public record RoleResponse(string name);
     }
 }

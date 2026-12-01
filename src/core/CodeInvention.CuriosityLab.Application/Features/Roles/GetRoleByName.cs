@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
 {
     public class GetRoleByName
     {
-        public record Query(string input) : IRequest<IEnumerable<Response>>;
+        public record Query(string input, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,16 +17,24 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var users = await _context.Roles
-                    .Where(role => role.Name.ToLower().Contains(request.input.ToLower()))
-                    .Select(user => new Response(user.Id, user.Name))
-                    .ToListAsync(cancellationToken);
+                var rowsToSkip = request.page * request.size;
 
-                return users;
+                var roles = _context.Roles
+                    .AsNoTracking()
+                    .Where(role => role.Name.ToLower().Contains(request.input.ToLower()))
+                    .Select(role => new RoleResponse(role.Id, role.Name));
+
+                var total = await roles.CountAsync(cancellationToken);
+                var result = await roles.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(int id, string name);
+        public record Response(int total, int page, int size, List<RoleResponse> roles);
+        public record RoleResponse(int id, string name);
     }
 }

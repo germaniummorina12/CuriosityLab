@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Features.Contacts;
+using CodeInvention.CuriosityLab.Domain.Enums;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
 using Microsoft.AspNetCore.Mvc;
 
@@ -38,9 +39,9 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
         [HttpGet("by-user/{userId}")]
-        public async Task<IActionResult> GetByUser(int userId)
+        public async Task<IActionResult> GetByUser(int userId, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByUser.Query(userId));
+            var result = await Mediator.Send(new GetByUser.Query(userId, page, size));
             return Ok(result);
         }
 
@@ -66,47 +67,47 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
         [HttpGet("by-type/{contactTypeId}")]
-        public async Task<IActionResult> GetByType(int contactTypeId)
+        public async Task<IActionResult> GetByType(int contactTypeId, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByType.Query(contactTypeId));
+            var result = await Mediator.Send(new GetByType.Query(contactTypeId, page, size));
             return Ok(result);
         }
 
         [HttpGet("users-without-type/{contactTypeId}")]
-        public async Task<IActionResult> GetUsersWithoutType(int contactTypeId)
+        public async Task<IActionResult> GetUsersWithoutType(int contactTypeId, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUsersWithoutType.Query(contactTypeId));
+            var result = await Mediator.Send(new GetUsersWithoutType.Query(contactTypeId, page, size));
             return Ok(result);
         }
 
         [HttpGet("date-range")]
-        public async Task<IActionResult> GetByDateRange(DateTime fromDate, DateTime UntilDate)
+        public async Task<IActionResult> GetByDateRange(DateTime fromDate, DateTime UntilDate, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByDateRange.Query(fromDate, UntilDate));
+            var result = await Mediator.Send(new GetByDateRange.Query(fromDate, UntilDate, page, size));
             return Ok(result);
         }
 
 
         [HttpGet("search/{value}")]
-        public async Task<IActionResult> Search(string value)
+        public async Task<IActionResult> Search(string value, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new Search.Query(value));
+            var result = await Mediator.Send(new Search.Query(value, page, size));
             return Ok(result);
         }
 
 
         [HttpGet("grouped-by-type/{userId}")]
-        public async Task<IActionResult> GetGroupedByType(int userId)
+        public async Task<IActionResult> GetGroupedByType(int userId, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetGroupedByType.Query(userId));
+            var result = await Mediator.Send(new GetGroupedByType.Query(userId, page, size));
             return Ok(result);
         }
 
 
         [HttpGet("contact-types")]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetAll.Query());
+            var result = await Mediator.Send(new GetAll.Query(page, size));
             return Ok(result);
         }
 

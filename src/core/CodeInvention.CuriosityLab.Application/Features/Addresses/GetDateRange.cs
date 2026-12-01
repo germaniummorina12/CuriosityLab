@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
 {
     public class GetDateRange
     {
-        public record Query(DateTime fromDate, DateTime untilDate) : IRequest<IEnumerable<Response>>;
+        public record Query(DateTime fromDate, DateTime untilDate, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,22 +17,26 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
                 var from = request.fromDate;
                 var until = request.untilDate;
+                var rowsToSkip = request.page * request.size;
 
-                var addresses = await _context.Addresses
+                var addresses = _context.Addresses
+                    .AsNoTracking()
                     .Where(address => address.CreatedAt >= from && address.CreatedAt <= until)
-                    .Select(address => new Response(address.Id, address.City, address.Street, address.PostalCode))
-                    .ToListAsync(cancellationToken);
+                    .Select(address => new AddressResponse(address.Id, address.City, address.Street, address.PostalCode));
 
-                if (addresses == null)
-                    throw new ArgumentException("User doesn't exists.");
+                var total = await addresses.CountAsync(cancellationToken);
+                var result = await addresses.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
 
-                return addresses;
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(int id, string city, string street, string postalCode);
+        public record Response(int total, int page, int size, List<AddressResponse> addresses);
+        public record AddressResponse(int id, string city, string street, string postalCode);
     }
 }

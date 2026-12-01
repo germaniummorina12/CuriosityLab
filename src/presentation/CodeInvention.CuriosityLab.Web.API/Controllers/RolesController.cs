@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Features.Roles;
+using CodeInvention.CuriosityLab.Domain.Enums;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -9,9 +10,9 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
     public class RolesController : BaseController
     {
         [HttpGet]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new Get.Query());
+            var result = await Mediator.Send(new Get.Query(page, size));
             return Ok(result);
         }
 
@@ -44,30 +45,30 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
         [HttpGet("role-user/{id}")]
-        public async Task<IActionResult> GetRoleUser(int id)
+        public async Task<IActionResult> GetRoleUser(int id, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetRoleUser.Query(id));
+            var result = await Mediator.Send(new GetRoleUser.Query(id, page, size));
             return Ok(result);
         }
 
         [HttpGet("count-users-roles")]
-        public async Task<IActionResult> GetCountUser()
+        public async Task<IActionResult> GetCountUser(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetCountUser.Query());
+            var result = await Mediator.Send(new GetCountUser.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("roles-no-users")]
-        public async Task<IActionResult> GetNoUser()
+        public async Task<IActionResult> GetNoUser(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetNoUser.Query());
+            var result = await Mediator.Send(new GetNoUser.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("role-stats-age")]
-        public async Task<IActionResult> GetStatsAge()
+        public async Task<IActionResult> GetStatsAge(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetStatsAge.Query());
+            var result = await Mediator.Send(new GetStatsAge.Query(page, size));
             return Ok(result);
         }
 
@@ -79,9 +80,9 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
         [HttpGet("get-role-by-name/{input}")]
-        public async Task<IActionResult> GetRoleByName(string input)
+        public async Task<IActionResult> GetRoleByName(string input, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetRoleByName.Query(input));
+            var result = await Mediator.Send(new GetRoleByName.Query(input, page, size));
             return Ok(result);
         }
 

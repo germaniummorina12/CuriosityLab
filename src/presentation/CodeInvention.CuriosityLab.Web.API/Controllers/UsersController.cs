@@ -9,16 +9,16 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
     public class UsersController : BaseController
     {
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetAll.Query());
+            var result = await Mediator.Send(new GetAll.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("age/{age}")]
-        public async Task<IActionResult> GetByAge(int age)
+        public async Task<IActionResult> GetByAge(int age, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByAge.Query(age));
+            var result = await Mediator.Send(new GetByAge.Query(age, page, size));
             return Ok(result);
         }
 
@@ -58,23 +58,23 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
         [HttpGet("name-length/{length}")]
-        public async Task<IActionResult> GetByLengthName(int length)
+        public async Task<IActionResult> GetByLengthName(int length, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByLengthName.Query(length));
+            var result = await Mediator.Send(new GetByLengthName.Query(length, page, size));
             return Ok(result);
         }
 
         [HttpGet("search-name-email/{text}")]
-        public async Task<IActionResult> GetByNameOrEmail(string text)
+        public async Task<IActionResult> GetByNameOrEmail(string text, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByNameOrEmail.Query(text));
+            var result = await Mediator.Send(new GetByNameOrEmail.Query(text, page, size));
             return Ok(result);
         }
 
         [HttpGet("search-email-domain/{email}")]
-        public async Task<IActionResult> GetByEmailDomain(string email)
+        public async Task<IActionResult> GetByEmailDomain(string email, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByEmailDomain.Query(email));
+            var result = await Mediator.Send(new GetByEmailDomain.Query(email, page, size));
             return Ok(result);
         }
 
@@ -114,44 +114,44 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
         [HttpGet("range-age")]
-        public async Task<IActionResult> GetUserAgeRange(int minAge, int maxAge)
+        public async Task<IActionResult> GetUserAgeRange(int minAge, int maxAge, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserAgeRange.Query(minAge, maxAge));
+            var result = await Mediator.Send(new GetUserAgeRange.Query(minAge, maxAge, page, size));
             return Ok(result);
         }
 
         [HttpGet("range-date")]
-        public async Task<IActionResult> GetUserDateRange(DateTime fromDate, DateTime UntilDate)
+        public async Task<IActionResult> GetUserDateRange(DateTime fromDate, DateTime UntilDate, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserDateRange.Query(fromDate, UntilDate));
+            var result = await Mediator.Send(new GetUserDateRange.Query(fromDate, UntilDate, page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-no-roles")]
-        public async Task<IActionResult> GetUserNoRole()
+        public async Task<IActionResult> GetUserNoRole(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserNoRole.Query());
+            var result = await Mediator.Send(new GetUserNoRole.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-no-age")]
-        public async Task<IActionResult> GetUserNoAge()
+        public async Task<IActionResult> GetUserNoAge(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserNoAge.Query());
+            var result = await Mediator.Send(new GetUserNoAge.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("sort-user-by-date")]
-        public async Task<IActionResult> GetUserDateSort()
+        public async Task<IActionResult> GetUserDateSort(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserDateSort.Query());
+            var result = await Mediator.Send(new GetUserDateSort.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-by-name/{input}")]
-        public async Task<IActionResult> GetUserByName(string input)
+        public async Task<IActionResult> GetUserByName(string input, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserByName.Query(input));
+            var result = await Mediator.Send(new GetUserByName.Query(input, page, size));
             return Ok(result);
         }
 

@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Features.Addresses;
+using CodeInvention.CuriosityLab.Domain.Enums;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,79 +32,79 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
 
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetAllById(int id)
+        public async Task<IActionResult> GetAllById(int id, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetAllById.Query(id));
+            var result = await Mediator.Send(new GetAllById.Query(id, page, size));
             return Ok(result);
         }
 
         [HttpGet("get-addresses-by-postalCode/{postalCode}")]
-        public async Task<IActionResult> GetAddressByPostalCode(string postalCode)
+        public async Task<IActionResult> GetAddressByPostalCode(string postalCode, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetAddressByPostalCode.Query(postalCode));
+            var result = await Mediator.Send(new GetAddressByPostalCode.Query(postalCode, page, size));
             return Ok(result);
         }
 
         [HttpGet("get-users-per-city")]
-        public async Task<IActionResult> GetUserByCity()
+        public async Task<IActionResult> GetUserByCity(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserByCity.Query());
+            var result = await Mediator.Send(new GetUserByCity.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-addresses")]
-        public async Task<IActionResult> GetAddressesByUsers()
+        public async Task<IActionResult> GetAddressesByUsers(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetAddressesByUsers.Query());
+            var result = await Mediator.Send(new GetAddressesByUsers.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-no-Address")]
-        public async Task<IActionResult> GetUserNoAddress()
+        public async Task<IActionResult> GetUserNoAddress(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserNoAddress.Query());
+            var result = await Mediator.Send(new GetUserNoAddress.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-with-Addresses")]
-        public async Task<IActionResult> GetUserAddresses()
+        public async Task<IActionResult> GetUserAddresses(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetUserAddresses.Query());
+            var result = await Mediator.Send(new GetUserAddresses.Query(page, size));
             return Ok(result);
         }
 
 
         [HttpGet("search-street/{street}")]
-        public async Task<IActionResult> GetByStreet(string street)
+        public async Task<IActionResult> GetByStreet(string street, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByStreet.Query(street));
+            var result = await Mediator.Send(new GetByStreet.Query(street, page, size));
             return Ok(result);
         }
 
         [HttpGet("search-city/{city}")]
-        public async Task<IActionResult> GetByCity(string city)
+        public async Task<IActionResult> GetByCity(string city, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetByCity.Query(city));
+            var result = await Mediator.Send(new GetByCity.Query(city, page, size));
             return Ok(result);
         }
         [HttpGet("common-city")]
-        public async Task<IActionResult> GetCommonCity()
+        public async Task<IActionResult> GetCommonCity(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetCommonCity.Query());
+            var result = await Mediator.Send(new GetCommonCity.Query(page, size));
             return Ok(result);
         }
 
         [HttpGet("range-date")]
-        public async Task<IActionResult> GetDateRange(DateTime fromDate, DateTime UntilDate)
+        public async Task<IActionResult> GetDateRange(DateTime fromDate, DateTime UntilDate, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetDateRange.Query(fromDate, UntilDate));
+            var result = await Mediator.Send(new GetDateRange.Query(fromDate, UntilDate, page, size));
             return Ok(result);
         }
 
         [HttpGet("get-user-specific-city/{city}")]
-        public async Task<IActionResult> GetSpecificCity(string city)
+        public async Task<IActionResult> GetSpecificCity(string city, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
-            var result = await Mediator.Send(new GetSpecificCity.Query(city));
+            var result = await Mediator.Send(new GetSpecificCity.Query(city, page, size));
             return Ok(result);
         }
 

@@ -1,5 +1,4 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
-using CodeInvention.CuriosityLab.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
 {
     public class GetAll
     {
-        public record Query() : IRequest<IEnumerable<Response>>;
+        public record Query(int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -18,28 +17,53 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var users = await _context.Users
-                    .Include(user => user.Addresses)
-                    .Select(user => new Response(user.Id,user.Name, user.Contacts
-                        .Where(email => email.ContactTypeId == (int)ContactTypeEnum.Email)
-                        .Select(email => email.Value)
-                        .FirstOrDefault(), 
-                        user.Age, 
-                        user.Addresses
-                            .Select(address => new AddressResponse(
-                                address.City,
-                                address.Street,
-                                address.PostalCode))
-                            .ToList()))
-                    .ToListAsync(cancellationToken);
+                var rowsToSkip = request.page * request.size;
+                var users = _context.Users
+                    .AsNoTracking()
+                    .Include(u => u.Addresses)
+                    .Include(u => u.Contacts)
+                        .ThenInclude(u => u.ContactType)
+                    .Include(u => u.UserRoles)
+                        .ThenInclude(u => u.Role)
+                    .Select(user => new UserResponse(
+                            user.Id,
+                            user.Name,
+                            user.Age,
+                            user.Addresses
+                            .Where(a => a != null)
+                            .Select(a => new AddressResponse(a.City,
+                                    a.Street,
+                                    a.PostalCode))
+                            .ToList(),
+                            user.Contacts
+                            .Where(c => c != null)
+                            .Select(c => new ContactResponse(c.ContactType.Name,
+                                    c.Value))
+                            .ToList(),
+                            user.UserRoles
+                            .Where(r => r != null)
+                            .Select(r => new UserRoleResponse(r.Role.Name))
+                            .ToList()));
 
-                return users;
+                var total = await users.CountAsync();
+                var result = await users.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync();
+
+                return new Response(total,
+                        request.page,
+                        request.size,
+                        result
+                    );
             }
         }
 
-        public record Response(int id, string name, string? email, int? age, List<AddressResponse> addresses);
-        public record AddressResponse(string city, string street, string postalCode);
+        public record Response(int total, int page, int size, List<UserResponse> users);
+        public record UserResponse(int id, string name, int? age, List<AddressResponse> addresses, List<ContactResponse> contacts, List<UserRoleResponse> userRoles);
+        public record AddressResponse(string city, string street, string postalcode);
+        public record ContactResponse(string contactType, string value);
+        public record UserRoleResponse(string name);
     }
 }

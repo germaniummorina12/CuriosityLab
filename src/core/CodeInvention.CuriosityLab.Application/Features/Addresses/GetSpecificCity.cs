@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
 {
     public class GetSpecificCity
     {
-        public record Query(string city) : IRequest<IEnumerable<Response>>;
+        public record Query(string city, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,12 +17,15 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var addresses = await _context.Addresses
+                var rowsToSkip = request.page * request.size;
+
+                var addresses = _context.Addresses
+                    .AsNoTracking()
                     .Include(user => user.User)
                     .Where(address => address.City.ToLower() == request.city.ToLower())
-                       .Select(user => new Response(
+                       .Select(user => new UserResponse(
                         user.User.Id,
                         user.User.Name,
                         user.User.Age,
@@ -31,15 +34,19 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                                 address.City,
                                 address.Street,
                                 address.PostalCode))
-                            .ToList()))
-                    .ToListAsync(cancellationToken);
+                            .ToList()));
 
-                return addresses;
+                var total = await addresses.CountAsync(cancellationToken);
+                var result = await addresses.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
 
-        public record Response(int userId, string userName, int? age, List<AddressResponse> addresses);
-
+        public record Response(int total, int page, int size, List<UserResponse> users);
+        public record UserResponse(int userId, string userName, int? age, List<AddressResponse> addresses);
         public record AddressResponse(string city, string street, string postalCode);
     }
 }

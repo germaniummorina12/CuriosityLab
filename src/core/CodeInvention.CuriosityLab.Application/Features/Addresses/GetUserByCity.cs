@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
 {
     public class GetUserByCity
     {
-        public record Query() : IRequest<IEnumerable<Response>>;
+        public record Query(int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,18 +17,26 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var addresses = await _context.Addresses
+                var rowsToSkip = request.page * request.size;
+
+                var addresses = _context.Addresses
+                    .AsNoTracking()
                     .Include(user => user.User)
                     .GroupBy(address => address.City)
-                    .Select(g => new Response(g.Key, g.Select(u => u.UserId).Distinct().Count()))
-                    .ToListAsync(cancellationToken);
+                    .Select(g => new CityResponse(g.Key, g.Select(u => u.UserId).Distinct().Count()));
 
-                return addresses;
+                var total = await addresses.CountAsync(cancellationToken);
+                var result = await addresses.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
 
-        public record Response(string city, int users);
+        public record Response(int total, int page, int size, List<CityResponse> cities);
+        public record CityResponse(string city, int users);
     }
 }

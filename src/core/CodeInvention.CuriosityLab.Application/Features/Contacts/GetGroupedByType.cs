@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
 {
     public class GetGroupedByType
     {
-        public record Query(int userId) : IRequest<IEnumerable<Response>>;
+        public record Query(int userId, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,8 +17,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
+                var rowsToSkip = request.page * request.size;
 
                 var contacts = await _context.Contacts
                     .AsNoTracking()
@@ -34,15 +35,22 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
                 var grouped = contacts
                     .GroupBy(contact => contact.TypeName)
                     .OrderBy(group => group.Key)
-                    .Select(group => new Response(
+                    .Select(group => new TypeResponse(
                         group.Key,
-                        group.Select(contact => new Item(contact.Id, contact.Value)).ToList()));
+                        group.Select(contact => new Item(contact.Id, contact.Value)).ToList()))
+                    .ToList();
 
-                return grouped.ToList();
+                var total = grouped.Count;
+                var result = grouped.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToList();
+
+                return new Response(total, request.page, request.size, result);
             }
         }
         public record Item(int id, string value);
 
-        public record Response(string contactType, List<Item> contacts);
+        public record Response(int total, int page, int size, List<TypeResponse> contactTypes);
+        public record TypeResponse(string contactType, List<Item> contacts);
     }
 }

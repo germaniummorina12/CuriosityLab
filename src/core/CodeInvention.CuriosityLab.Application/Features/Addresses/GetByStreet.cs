@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
 {
     public class GetByStreet
     {
-        public record Query(string street) : IRequest<IEnumerable<Response>>;
+        public record Query(string street, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,16 +17,24 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var addresses = await _context.Addresses
-                    .Where(address => address.Street != null && address.Street.ToLower().Contains(request.street.ToLower()))
-                    .Select(address => new Response(address.Id, address.City, address.Street, address.PostalCode))
-                    .ToListAsync(cancellationToken);
+                var rowsToSkip = request.page * request.size;
 
-                return addresses;
+                var addresses = _context.Addresses
+                    .AsNoTracking()
+                    .Where(address => address.Street != null && address.Street.ToLower().Contains(request.street.ToLower()))
+                    .Select(address => new AddressResponse(address.Id, address.City, address.Street, address.PostalCode));
+
+                var total = await addresses.CountAsync(cancellationToken);
+                var result = await addresses.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(int id, string? city, string? street, string? postalCode);
+        public record Response(int total, int page, int size, List<AddressResponse> addresses);
+        public record AddressResponse(int id, string? city, string? street, string? postalCode);
     }
 }

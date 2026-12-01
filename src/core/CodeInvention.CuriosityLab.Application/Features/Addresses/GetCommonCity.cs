@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
 {
     public class GetCommonCity
     {
-        public record Query() : IRequest<IEnumerable<Response>>;
+        public record Query(int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
 
@@ -17,23 +17,31 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
-                var users = await _context.Users
+                var rowsToSkip = request.page * request.size;
+
+                var users = _context.Users
+                   .AsNoTracking()
                    .Include(user => user.Addresses)
                    .Where(user => user.Addresses.Count > 1)
-                   .Select(user => new Response(user.Id, user.Name, user.Age, user.Addresses
+                   .Select(user => new UserResponse(user.Id, user.Name, user.Age, user.Addresses
                            .Select(address => new AddressResponse(
                                address.City,
                                address.Street,
                                address.PostalCode))
-                           .ToList()))
-                   .ToListAsync(cancellationToken);
+                           .ToList()));
 
-                return users;
+                var total = await users.CountAsync(cancellationToken);
+                var result = await users.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(int id, string name, int? age, List<AddressResponse> addresses);
+        public record Response(int total, int page, int size, List<UserResponse> users);
+        public record UserResponse(int id, string name, int? age, List<AddressResponse> addresses);
         public record AddressResponse(string city, string street, string postalCode);
     }
 }

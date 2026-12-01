@@ -6,9 +6,9 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
 {
     public class GetByUser
     {
-        public record Query(int userId) : IRequest<IEnumerable<Response>>;
+        public record Query(int userId, int page, int size) : IRequest<Response>;
 
-        public class QueryHandler : IRequestHandler<Query, IEnumerable<Response>>
+        public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
             public QueryHandler(IApplicationDbContext context)
@@ -16,28 +16,34 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
                 _context = context;
             }
 
-            public async Task<IEnumerable<Response>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
                 // TODO Change this method and start from Users table
+                var rowsToSkip = request.page * request.size;
 
-                var contacts = await _context.Users
+                var users = _context.Users
                         .AsNoTracking()
                         .Include(user => user.Contacts)
                             .ThenInclude(user => user.ContactType)
                         .Where(user => user.Id == request.userId)
-                        .Select(user => new Response(user.Id, 
-                            user.Name, 
+                        .Select(user => new UserResponse(user.Id,
+                            user.Name,
                             user.Contacts
-                            .Select(contact => new ContactResponse(contact.Id, 
-                                contact.ContactType.Name, 
+                            .Select(contact => new ContactResponse(contact.Id,
+                                contact.ContactType.Name,
                                 contact.Value))
-                            .ToList()))
-                        .ToListAsync(cancellationToken);
+                            .ToList()));
 
-                return contacts;
+                var total = await users.CountAsync(cancellationToken);
+                var result = await users.Skip(rowsToSkip)
+                                   .Take(request.size)
+                                   .ToListAsync(cancellationToken);
+
+                return new Response(total, request.page, request.size, result);
             }
         }
-        public record Response(int id, string userName, IEnumerable<ContactResponse> contacts);
+        public record Response(int total, int page, int size, List<UserResponse> users);
+        public record UserResponse(int id, string userName, List<ContactResponse> contacts);
         public record ContactResponse(int id, string contactType, string value);
     }
 }
