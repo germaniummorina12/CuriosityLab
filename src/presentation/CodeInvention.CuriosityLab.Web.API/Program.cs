@@ -2,6 +2,7 @@ using CodeInvention.CuriosityLab.Application;
 using CodeInvention.CuriosityLab.Infrastructure;
 using CodeInvention.CuriosityLab.Persistence;
 using CodeInvention.CuriosityLab.Web.API;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,10 @@ builder.Services.AddInfrastructure();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme)
+    .AddIdentityCookies();
+builder.Services.AddAuthorizationBuilder();
 
 var app = builder.Build();
 
