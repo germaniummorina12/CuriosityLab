@@ -1,0 +1,98 @@
+﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Notifications;
+using CodeInvention.CuriosityLab.Domain.Entities;
+using CodeInvention.CuriosityLab.Domain.Enums;
+using FluentValidation;
+using MediatR;
+using Microsoft.AspNetCore.Identity;
+
+namespace CodeInvention.CuriosityLab.Application.Features.Auth
+{
+    public class Register
+    {
+        public record Command(string name, string email, int? age, string password, string city, string street, string postalCode) : IRequest
+        {
+            public User ToEntity()
+            {
+                var user = new User
+                {
+                    Name = name,
+                    Age = age,
+                    CreatedAt = DateTime.UtcNow,
+                    Contacts =
+                    {
+                        new Contact
+                        {
+                            ContactTypeId = (int)ContactTypeEnum.Email,
+                            Value = email
+                        }
+                    },
+                    Addresses =
+                    {
+                        new Address
+                        {
+                            City = city,
+                            Street = street,
+                            PostalCode = postalCode
+                        }
+                    }
+                };
+
+                return user;
+            }
+        }
+
+        public class CommandHandler : IRequestHandler<Command>
+        {
+            private UserManager<User> _userManager;
+            private IMediator _mediator;
+            public CommandHandler(UserManager<User> userManager, IMediator mediator)
+            {
+                _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
+                _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
+            }
+
+            public async Task Handle(Command request, CancellationToken cancellationToken)
+            {
+
+                var user = request.ToEntity();
+                var createUserResult = await _userManager.CreateAsync(user, request.password);
+                if (createUserResult.Succeeded)
+                {
+                    await _mediator.Publish(new SendEmailNotification.Notification(user.Id, request.email, "", user.Name), cancellationToken);
+                }
+            }
+        }
+        public class CommandValidator : AbstractValidator<Command>
+        {
+            private readonly IApplicationDbContext _context;
+            public CommandValidator(IApplicationDbContext context)
+            {
+                _context = context;
+                RuleLevelCascadeMode = CascadeMode.Stop;
+                //ClassLevelCascadeMode = CascadeMode.Stop;
+
+                RuleFor(user => user.name)
+                    .NotEmpty()
+                    .WithMessage("Name is Required");
+
+                RuleFor(user => user.email)
+                   .NotEmpty()
+                   .WithMessage("Email is Required")
+                   .EmailAddress()
+                   .WithMessage("Email is not valid")
+                   .Must((email) =>
+                   {
+                       return !_context.Contacts.Any(u => u.Value == email && u.ContactTypeId == (int)ContactTypeEnum.Email);
+                   })
+                   .WithMessage("This email is used for another account");
+
+                RuleFor(user => user.password)
+                    .NotEmpty()
+                    .WithMessage("Password is Required")
+                    .MinimumLength(8)
+                    .WithMessage("Password should be atleast 8 characters long");
+            }
+        }
+    }
+}

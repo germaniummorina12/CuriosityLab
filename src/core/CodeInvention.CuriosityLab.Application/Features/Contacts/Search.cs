@@ -23,8 +23,10 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
 
                 var contacts = _context.Contacts
                     .AsNoTracking()
+                    .Include(contact => contact.User)
+                    .Include(contact => contact.ContactType)
                     .Where(contact => contact.Value.ToLower().Contains(request.value.ToLower()))
-                    .Select(contact => new ContactResponse(contact.Id, contact.Value));
+                    .Select(contact => new ContactResponse(contact.Id, contact.User.Name, contact.ContactType.Name, contact.Value));
 
                 var total = await contacts.CountAsync(cancellationToken);
                 var result = await contacts.Skip(rowsToSkip)
@@ -35,6 +37,6 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
             }
         }
         public record Response(int total, int page, int size, List<ContactResponse> contacts);
-        public record ContactResponse(int id, string value);
+        public record ContactResponse(int id, string userName, string contactType, string value);
     }
 }

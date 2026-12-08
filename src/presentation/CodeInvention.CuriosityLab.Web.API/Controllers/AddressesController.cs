@@ -1,6 +1,7 @@
 ﻿using CodeInvention.CuriosityLab.Application.Features.Addresses;
 using CodeInvention.CuriosityLab.Domain.Enums;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CodeInvention.CuriosityLab.Web.API.Controllers
@@ -38,6 +39,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("get-addresses-by-postalCode/{postalCode}")]
         public async Task<IActionResult> GetAddressByPostalCode(string postalCode, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -45,6 +47,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("get-users-per-city")]
         public async Task<IActionResult> GetUserByCity(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -52,6 +55,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("get-user-addresses")]
         public async Task<IActionResult> GetAddressesByUsers(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -59,6 +63,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("get-user-no-Address")]
         public async Task<IActionResult> GetUserNoAddress(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -66,6 +71,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("get-user-with-Addresses")]
         public async Task<IActionResult> GetUserAddresses(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -74,6 +80,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("search-street/{street}")]
         public async Task<IActionResult> GetByStreet(string street, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -81,12 +88,15 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("search-city/{city}")]
         public async Task<IActionResult> GetByCity(string city, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
             var result = await Mediator.Send(new GetByCity.Query(city, page, size));
             return Ok(result);
         }
+
+        [Authorize(Roles = "Admin")]
         [HttpGet("common-city")]
         public async Task<IActionResult> GetCommonCity(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -94,6 +104,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("range-date")]
         public async Task<IActionResult> GetDateRange(DateTime fromDate, DateTime UntilDate, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -101,6 +112,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("get-user-specific-city/{city}")]
         public async Task<IActionResult> GetSpecificCity(string city, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -108,6 +120,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("restore-address/{id}")]
         public async Task<IActionResult> Restore(Restore.Command command)
         {

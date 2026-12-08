@@ -24,7 +24,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
                 var addresses = _context.Addresses
                     .AsNoTracking()
                     .Where(address => address.PostalCode == request.postalCode)
-                    .Select(address => new AddressResponse(address.City, address.Street, address.PostalCode));
+                    .Select(address => new AddressResponse(address.Id, address.City, address.Street, address.PostalCode));
 
                 var total = await addresses.CountAsync(cancellationToken);
                 var result = await addresses.Skip(rowsToSkip)
@@ -36,6 +36,6 @@ namespace CodeInvention.CuriosityLab.Application.Features.Addresses
         }
 
         public record Response(int total, int page, int size, List<AddressResponse> addresses);
-        public record AddressResponse(string city, string street, string postalCode);
+        public record AddressResponse(int id, string city, string street, string postalCode);
     }
 }

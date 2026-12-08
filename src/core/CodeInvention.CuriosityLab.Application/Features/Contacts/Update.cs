@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Common.Exceptions;
 using CodeInvention.CuriosityLab.Domain.Enums;
 using FluentValidation;
 using MediatR;
@@ -14,10 +15,12 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
         public class CommandHandler : IRequestHandler<Command>
         {
             private readonly IApplicationDbContext _context;
+            private readonly ICurrentUserService _currentUser;
 
-            public CommandHandler(IApplicationDbContext context)
+            public CommandHandler(IApplicationDbContext context, ICurrentUserService currentUser)
             {
                 _context = context ?? throw new ArgumentNullException(nameof(context));
+                _currentUser = currentUser;
             }
 
             public async Task Handle(Command request, CancellationToken cancellationToken)
@@ -27,6 +30,11 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
                 if (contact == null)
                 {
                     throw new ArgumentException("Contact not found!");
+                }
+
+                if (!_currentUser.IsAdmin && _currentUser.UserId != contact.UserId)
+                {
+                    throw new ForbiddenAccessException("You are not authorized to update this contact.");
                 }
 
                 contact.ContactTypeId = request.contactTypeId;

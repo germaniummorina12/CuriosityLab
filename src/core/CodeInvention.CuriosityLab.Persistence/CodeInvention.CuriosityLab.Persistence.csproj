@@ -10,16 +10,21 @@
     <None Remove="Seeds\contactTypes.json" />
     <None Remove="Seeds\roles.json" />
     <None Remove="Seeds\templates.json" />
+    <None Remove="Seeds\userRoles.json" />
+    <None Remove="Seeds\users.json" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Seeds\contactTypes.json" />
     <EmbeddedResource Include="Seeds\roles.json" />
     <EmbeddedResource Include="Seeds\templates.json" />
+    <EmbeddedResource Include="Seeds\userRoles.json" />
+    <EmbeddedResource Include="Seeds\users.json" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.10" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,14 +11,21 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
         public class CommandHandler : IRequestHandler<Command>
         {
             private readonly IApplicationDbContext _context;
+            private readonly ICurrentUserService _currentUser;
 
-            public CommandHandler(IApplicationDbContext context)
+            public CommandHandler(IApplicationDbContext context, ICurrentUserService currentUser)
             {
                 _context = context ?? throw new ArgumentNullException(nameof(context));
+                _currentUser = currentUser;
             }
 
             public async Task Handle(Command request, CancellationToken cancellationToken)
             {
+                if (!_currentUser.IsAdmin && _currentUser.UserId != request.id)
+                {
+                    throw new ForbiddenAccessException("You are not authorized to update this user's age.");
+                }
+
                 var user = await _context.Users.FirstOrDefaultAsync(user => user.Id == request.id);
 
                 if (user == null)

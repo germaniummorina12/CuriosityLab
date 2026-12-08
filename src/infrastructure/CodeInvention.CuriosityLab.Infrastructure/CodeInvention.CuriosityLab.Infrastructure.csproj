@@ -7,7 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Gives this plain class library access to ASP.NET Core hosting types (IHttpContextAccessor, HttpContext.SignInAsync)
+         without needing a Web SDK project or guessing at individual package versions. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="MailKit" Version="4.8.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
   </ItemGroup>
 
   <ItemGroup>

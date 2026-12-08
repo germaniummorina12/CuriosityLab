@@ -113,6 +113,10 @@ namespace CodeInvention.CuriosityLab.Persistence.Migrations
 
                     b.HasIndex("UserId");
 
+                    b.HasIndex("Value")
+                        .IsUnique()
+                        .HasFilter("\"Contact_Type_Id\" = 1 AND \"IsDeleted\" = false");
+
                     b.ToTable("Contacts", (string)null);
                 });
 
@@ -241,6 +245,10 @@ namespace CodeInvention.CuriosityLab.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("Name");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("text")
+                        .HasColumnName("PasswordHash");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")

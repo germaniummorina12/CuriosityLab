@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,14 +12,21 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
         public class QueryHandler : IRequestHandler<Query, Response>
         {
             private readonly IApplicationDbContext _context;
+            private readonly ICurrentUserService _currentUser;
 
-            public QueryHandler(IApplicationDbContext context)
+            public QueryHandler(IApplicationDbContext context, ICurrentUserService currentUser)
             {
                 _context = context;
+                _currentUser = currentUser;
             }
 
             public async Task<Response> Handle(Query request, CancellationToken cancellationToken)
             {
+                if (!_currentUser.IsAdmin && _currentUser.UserId != request.id)
+                {
+                    throw new ForbiddenAccessException("You are not authorized to view this user's profile.");
+                }
+
                 var user = await _context.Users
                     .AsNoTracking()
                     .Include(u => u.Addresses)

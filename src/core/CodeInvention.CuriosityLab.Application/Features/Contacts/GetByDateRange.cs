@@ -43,6 +43,6 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
             }
         }
         public record Response(int total, int page, int size, List<ContactResponse> contacts);
-        public record ContactResponse(int id, int userId, string userName, string contactTypeName, string value);
+        public record ContactResponse(int id, int userId, string userName, string contactType, string value);
     }
 }

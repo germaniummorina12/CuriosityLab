@@ -1,13 +1,12 @@
-﻿namespace CodeInvention.CuriosityLab.Domain.Entities
-{
-    public class UserRole
-    {
-        public int Id { get; set; }
-        public int UserId { get; set; }
-        public int RoleId { get; set; }
-        public DateTime? CreatedAt { get; set; }
+﻿using Microsoft.AspNetCore.Identity;
+using System.Text.Json.Serialization;
 
-        public User User { get; set; }
-        public Role Role { get; set; }
+namespace CodeInvention.CuriosityLab.Domain.Entities
+{
+    public class UserRole : IdentityUserRole<int>
+    {
+        public virtual User User { get; set; }
+
+        public virtual Role Role { get; set; }
     }
 }

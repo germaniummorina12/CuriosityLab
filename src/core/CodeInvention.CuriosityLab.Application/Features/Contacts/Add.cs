@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Common.Exceptions;
 using CodeInvention.CuriosityLab.Domain.Entities;
 using CodeInvention.CuriosityLab.Domain.Enums;
 using FluentValidation;
@@ -22,14 +23,21 @@ namespace CodeInvention.CuriosityLab.Application.Features.Contacts
         public class CommandHandler : IRequestHandler<Command>
         {
             private readonly IApplicationDbContext _context;
+            private readonly ICurrentUserService _currentUser;
 
-            public CommandHandler(IApplicationDbContext context)
+            public CommandHandler(IApplicationDbContext context, ICurrentUserService currentUser)
             {
                 _context = context;
+                _currentUser = currentUser;
             }
 
             public async Task Handle(Command request, CancellationToken cancellationToken)
             {
+                if (!_currentUser.IsAdmin && _currentUser.UserId != request.userId)
+                {
+                    throw new ForbiddenAccessException("You are not authorized to add a contact for this user.");
+                }
+
                 var contact = request.toEntity();
 
                 _context.Contacts.Add(contact);

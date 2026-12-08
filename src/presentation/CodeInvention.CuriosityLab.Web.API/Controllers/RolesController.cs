@@ -2,6 +2,7 @@
 using CodeInvention.CuriosityLab.Domain.Enums;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CodeInvention.CuriosityLab.Web.API.Controllers
@@ -23,6 +24,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Add(Add.Command command)
         {
@@ -30,6 +32,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Update.Command command)
         {
@@ -37,6 +40,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -44,6 +48,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("role-user/{id}")]
         public async Task<IActionResult> GetRoleUser(int id, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -51,6 +56,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("count-users-roles")]
         public async Task<IActionResult> GetCountUser(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -58,6 +64,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("roles-no-users")]
         public async Task<IActionResult> GetNoUser(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -65,6 +72,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("role-stats-age")]
         public async Task<IActionResult> GetStatsAge(int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -72,6 +80,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("assign-role-user")]
         public async Task<IActionResult> AddRoleUser(AddRoleUser.Command command)
         {
@@ -86,6 +95,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("remove-user-role/{userId}/{roleId}")]
         public async Task<IActionResult> RemoveRoleUser(int userId, int roleId)
         {

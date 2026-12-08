@@ -1,6 +1,7 @@
 ﻿using CodeInvention.CuriosityLab.Application.Features.Contacts;
 using CodeInvention.CuriosityLab.Domain.Enums;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CodeInvention.CuriosityLab.Web.API.Controllers
@@ -45,6 +46,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("bulk")]
         public async Task<IActionResult> BulkAdd(BulkAdd.Command command)
         {
@@ -52,6 +54,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("bulk")]
         public async Task<IActionResult> BulkUpdate(BulkUpdate.Command command)
         {
@@ -59,6 +62,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("bulk")]
         public async Task<IActionResult> BulkDelete(BulkDelete.Command command)
         {
@@ -66,6 +70,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("by-type/{contactTypeId}")]
         public async Task<IActionResult> GetByType(int contactTypeId, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -73,6 +78,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("users-without-type/{contactTypeId}")]
         public async Task<IActionResult> GetUsersWithoutType(int contactTypeId, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -80,6 +86,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("date-range")]
         public async Task<IActionResult> GetByDateRange(DateTime fromDate, DateTime UntilDate, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -88,6 +95,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("search/{value}")]
         public async Task<IActionResult> Search(string value, int page = (int)PaginationDefaultsEnum.Page, int size = (int)PaginationDefaultsEnum.Size)
         {
@@ -112,6 +120,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("bulk-add")]
         public async Task<IActionResult> UpdateAdd(UpdateAdd.Command command)
         {

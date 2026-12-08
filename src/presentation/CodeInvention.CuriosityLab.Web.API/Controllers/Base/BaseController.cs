@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CodeInvention.CuriosityLab.Web.API.Controllers.Base
 {
-    //[Authorize]
+    [Authorize(Policy = "CookieOrBearer")]
     [ApiController]
     public class BaseController : ControllerBase
     {

@@ -14,8 +14,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
             public UserRole toEntity() => new UserRole
             {
                 UserId = userId,
-                RoleId = roleId,
-                CreatedAt = DateTime.UtcNow
+                RoleId = roleId
             };
         }
 

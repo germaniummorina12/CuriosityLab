@@ -1,4 +1,5 @@
 ﻿using CodeInvention.CuriosityLab.Domain.Entities;
+using CodeInvention.CuriosityLab.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -47,6 +48,10 @@ namespace CodeInvention.CuriosityLab.Persistence.Configurations
         private void Constrains(EntityTypeBuilder<Contact> builder)
         {
             builder.HasQueryFilter(p => p.IsDeleted == false);
+
+            builder.HasIndex(x => x.Value)
+                .IsUnique()
+                .HasFilter("\"Contact_Type_Id\" = 1 AND \"IsDeleted\" = false");
         }
 
         private void Relationships(EntityTypeBuilder<Contact> builder)

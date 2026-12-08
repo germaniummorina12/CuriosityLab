@@ -8,23 +8,7 @@ namespace CodeInvention.CuriosityLab.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<UserRole> builder)
         {
-            builder.HasKey(x => x.Id);
-
-            builder.Property(x => x.Id)
-                .HasColumnName("Id")
-                .IsRequired();
-
-            builder.Property(x => x.UserId)
-                .HasColumnName("User_Id")
-                .IsRequired();
-
-            builder.Property(x => x.RoleId)
-                .HasColumnName("Role_Id")
-                .IsRequired();
-
-            builder.Property(x => x.CreatedAt)
-                .HasColumnName("CreatedAt")
-                .IsRequired(false);
+            builder.HasKey(x => new { x.UserId, x.RoleId });
 
             Relationships(builder);
 

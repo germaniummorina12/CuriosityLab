@@ -60,13 +60,13 @@ namespace CodeInvention.CuriosityLab.Web.API.Middlewares
             //    await context.Response.WriteAsJsonAsync($"{unauthorizedException.Message}");
             //    return;
             //}
-            //if (exception is ForbiddenException forbiddenException)
-            //{
-            //    context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
-            //    context.Response.ContentType = "application/json";
-            //    await context.Response.WriteAsJsonAsync($"{forbiddenException.Message}");
-            //    return;
-            //}
+            if (exception is ForbiddenAccessException forbiddenException)
+            {
+                context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsJsonAsync($"{forbiddenException.Message}");
+                return;
+            }
             else
             {
                 //Using the request's trace id so the id returned to the client matches the TraceId on every log entry of the request

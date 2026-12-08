@@ -2,7 +2,7 @@ using CodeInvention.CuriosityLab.Application;
 using CodeInvention.CuriosityLab.Infrastructure;
 using CodeInvention.CuriosityLab.Persistence;
 using CodeInvention.CuriosityLab.Web.API;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,10 +25,6 @@ builder.Services.AddInfrastructure();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme)
-    .AddIdentityCookies();
-builder.Services.AddAuthorizationBuilder();
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -39,6 +35,12 @@ if (!builder.Environment.IsDevelopment())
 
 app.UsePresentation();
 app.UseCors("Frontend");
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
 
 app.Run();

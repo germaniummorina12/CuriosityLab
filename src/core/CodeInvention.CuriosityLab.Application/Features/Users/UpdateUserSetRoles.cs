@@ -48,7 +48,6 @@ namespace CodeInvention.CuriosityLab.Application.Features.Users
                     {
                         UserId = user.Id, // 1, 1, 1
                         RoleId = roleId, // 1, 2, 5
-                        CreatedAt = DateTime.UtcNow
                     })
                     .ToList();
 

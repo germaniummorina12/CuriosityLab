@@ -22,7 +22,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
 
                 var roles = _context.Roles
                     .AsNoTracking()
-                    .Select(role => new RoleResponse(role.Name));
+                    .Select(role => new RoleResponse(role.Id, role.Name));
 
                 var total = await roles.CountAsync(cancellationToken);
                 var result = await roles.Skip(rowsToSkip)
@@ -33,6 +33,6 @@ namespace CodeInvention.CuriosityLab.Application.Features.Roles
             }
         }
         public record Response(int total, int page, int size, List<RoleResponse> roles);
-        public record RoleResponse(string name);
+        public record RoleResponse(int id, string name);
     }
 }

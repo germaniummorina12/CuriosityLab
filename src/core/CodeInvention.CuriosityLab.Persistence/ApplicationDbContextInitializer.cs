@@ -18,6 +18,8 @@ namespace CodeInvention.CuriosityLab.Persistence
             SeedContactTypes(context);
             SeedRoles(context);
             SeedTemplates(context);
+            SeedUsers(context);
+            SeedUserRole(context);
         }
 
         private void SeedContactTypes(ApplicationDbContext context)
@@ -26,6 +28,16 @@ namespace CodeInvention.CuriosityLab.Persistence
             {
                 var contactTypes = ReadJson("contactTypes.json").Deserialize<IEnumerable<ContactType>>();
                 context.ContactTypes.AddRange(contactTypes);
+                context.SaveChanges();
+            }
+        }
+
+        private void SeedUsers(ApplicationDbContext context)
+        {
+            if (!context.Users.Any())
+            {
+                var users = ReadJson("users.json").Deserialize<IEnumerable<User>>();
+                context.Users.AddRange(users);
                 context.SaveChanges();
             }
         }
@@ -46,6 +58,16 @@ namespace CodeInvention.CuriosityLab.Persistence
             {
                 var templates = ReadJson("templates.json").Deserialize<IEnumerable<Template>>();
                 context.Templates.AddRange(templates);
+                context.SaveChanges();
+            }
+        }
+
+        private void SeedUserRole(ApplicationDbContext context)
+        {
+            if (!context.UserRoles.Any())
+            {
+                var userRoles = ReadJson("userRoles.json").Deserialize<IEnumerable<UserRole>>();
+                context.UserRoles.AddRange(userRoles);
                 context.SaveChanges();
             }
         }
