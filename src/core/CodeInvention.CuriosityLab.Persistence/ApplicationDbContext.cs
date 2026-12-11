@@ -26,5 +26,6 @@ namespace CodeInvention.CuriosityLab.Persistence
         public DbSet<Contact> Contacts { get; set; }
         public DbSet<ContactType> ContactTypes { get; set; }
         public DbSet<Template> Templates { get; set; }
+        public DbSet<UserRefreshToken> UserRefreshTokens { get; set; }
     }
 }

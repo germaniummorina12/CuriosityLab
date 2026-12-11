@@ -112,23 +112,23 @@ namespace CodeInvention.CuriosityLab.Web.API
 
                 };
                 //The event handling for JWT Bearer token processing (extracting tokens from query strings for specific paths)
-                options.Events = new JwtBearerEvents
-                {
-                    OnMessageReceived = context =>
-                    {
-                        var accessToken = context.Request.Query["access_token"];
+                //options.Events = new JwtBearerEvents
+                //{
+                //    OnMessageReceived = context =>
+                //    {
+                //        var accessToken = context.Request.Query["access_token"];
 
-                        // If the request is for our hub...
-                        var path = context.HttpContext.Request.Path;
-                        if (!string.IsNullOrEmpty(accessToken) &&
-                            (path.StartsWithSegments("/hub")))
-                        {
-                            // Read the token out of the query string
-                            context.Token = accessToken;
-                        }
-                        return Task.CompletedTask;
-                    }
-                };
+                //        // If the request is for our hub...
+                //        var path = context.HttpContext.Request.Path;
+                //        if (!string.IsNullOrEmpty(accessToken) &&
+                //            (path.StartsWithSegments("/hub")))
+                //        {
+                //            // Read the token out of the query string
+                //            context.Token = accessToken;
+                //        }
+                //        return Task.CompletedTask;
+                //    }
+                //};
             });
 
             //Adds the in-memory distributed cache for storing data in memory during the lifetime of the application
@@ -142,7 +142,7 @@ namespace CodeInvention.CuriosityLab.Web.API
                 options.MemoryBufferThreshold = int.MaxValue;
             });
 
-            services.AddSignalR();
+            //services.AddSignalR();
             services.AddHttpContextAccessor();
             return services;
         }

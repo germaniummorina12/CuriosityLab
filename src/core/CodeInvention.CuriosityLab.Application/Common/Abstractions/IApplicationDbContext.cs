@@ -12,6 +12,7 @@ namespace CodeInvention.CuriosityLab.Application.Common.Abstractions
         DbSet<Contact> Contacts { get; set; }
         DbSet<ContactType> ContactTypes { get; set; }
         DbSet<Template> Templates { get; set; }
+        DbSet<UserRefreshToken> UserRefreshTokens { get; set; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }

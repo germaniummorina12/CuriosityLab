@@ -18,6 +18,8 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
                 {
                     Name = name,
                     Age = age,
+                    Email = email,
+                    UserName = email,
                     CreatedAt = DateTime.UtcNow,
                     Contacts =
                     {
@@ -59,6 +61,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
                 var createUserResult = await _userManager.CreateAsync(user, request.password);
                 if (createUserResult.Succeeded)
                 {
+                    await _mediator.Send(new GenerateUserClaim.Command(user.Id));
                     await _mediator.Publish(new SendEmailNotification.Notification(user.Id, request.email, "", user.Name), cancellationToken);
                 }
             }

@@ -1,11 +1,7 @@
-﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
-using CodeInvention.CuriosityLab.Domain.Entities;
-using CodeInvention.CuriosityLab.Domain.Enums;
+﻿using CodeInvention.CuriosityLab.Domain.Entities;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace CodeInvention.CuriosityLab.Application.Features.Auth
 {
@@ -27,14 +23,12 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
             {
                 var user = await _userManager.FindByEmailAsync(request.email.Trim());
 
-                string loginId = Guid.NewGuid().ToString();
-
                 var result = await _mediator.Send(new GenerateToken.Command(user));
 
-                return new Response(user.Email, loginId, result);
+                return new Response(user.Email, result);
             }
         }
-        public record Response(string email, string loginId, GenerateToken.Response result);
+        public record Response(string email, GenerateToken.Response result);
 
         public class CommandValidator : AbstractValidator<Command>
         {

@@ -20,5 +20,6 @@ namespace CodeInvention.CuriosityLab.Domain.Entities
         public virtual ICollection<Address> Addresses { get; set; }
         public virtual ICollection<Contact> Contacts { get; set; }
         public virtual ICollection<UserRole> UserRoles { get; set; }
+        public virtual UserRefreshToken UserRefreshToken { get; set; }
     }
 }

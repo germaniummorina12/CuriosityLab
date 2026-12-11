@@ -1,8 +1,10 @@
 ﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Application.Common.Helpers;
 using CodeInvention.CuriosityLab.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
 namespace CodeInvention.CuriosityLab.Application.Features.Auth
@@ -29,8 +31,8 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
             {
                 var user = request.user;
                 var claims = await _userManager.GetClaimsAsync(user);
-                var accessTokenExpirationInMinutes = DateTime.UtcNow.AddMinutes(int.Parse(_configuration[ConfigurationConstant.AuthenticationAccessTokenExpirationInMinutes]));
-                var refreshTokenExpirationInDays = DateTime.UtcNow.AddDays(int.Parse(_configuration[ConfigurationConstant.AuthenticationRefreshTokenExpirationInDays]));
+                var accessTokenExpirationInMinutes = DateTime.UtcNow.AddMinutes(int.Parse(_configuration["Authentication:AccessTokenExpirationInMinutes"]));
+                var refreshTokenExpirationInDays = DateTime.UtcNow.AddDays(int.Parse(_configuration["Authentication:RefreshTokenExpirationInDays"]));
 
                 var requestUrl = _contextAccessor.HttpContext.Request.Headers["Origin"].ToString();
 
@@ -40,7 +42,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
                     accessTokenExpirationInMinutes,
                     "40b32904-bc06-4c78-86bf-ad85ce694198",
                     requestUrl,
-                    _configuration[ConfigurationConstant.AuthenticationIssuer]);
+                    _configuration["Authentication:Issuer"]);
 
                 var existingRefreshToken = await _context.UserRefreshTokens.FirstOrDefaultAsync(t => t.Id == user.Id);
                 if (existingRefreshToken != null)

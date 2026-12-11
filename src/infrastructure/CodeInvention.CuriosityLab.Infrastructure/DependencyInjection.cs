@@ -10,7 +10,6 @@ namespace CodeInvention.CuriosityLab.Infrastructure
         {
             services.AddHttpContextAccessor();
             services.AddScoped<IEmailService, EmailService>();
-            services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
             return services;
         }

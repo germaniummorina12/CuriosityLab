@@ -1,10 +1,7 @@
 ﻿using CodeInvention.CuriosityLab.Application.Features.Auth;
 using CodeInvention.CuriosityLab.Web.API.Controllers.Base;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace CodeInvention.CuriosityLab.Web.API.Controllers
 {
@@ -30,6 +27,7 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
         [HttpPost("logout")]
         public async Task<IActionResult> Logout()
         {
+            await Mediator.Send(new Logout.Command());
             return NoContent();
         }
     }
