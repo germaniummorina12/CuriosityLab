@@ -1,5 +1,6 @@
 ﻿using CodeInvention.CuriosityLab.Common.Extensions;
 using CodeInvention.CuriosityLab.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace CodeInvention.CuriosityLab.Persistence
@@ -20,6 +21,7 @@ namespace CodeInvention.CuriosityLab.Persistence
             SeedTemplates(context);
             SeedUsers(context);
             SeedUserRole(context);
+            SeedUserClaims(context);
         }
 
         private void SeedContactTypes(ApplicationDbContext context)
@@ -68,6 +70,16 @@ namespace CodeInvention.CuriosityLab.Persistence
             {
                 var userRoles = ReadJson("userRoles.json").Deserialize<IEnumerable<UserRole>>();
                 context.UserRoles.AddRange(userRoles);
+                context.SaveChanges();
+            }
+        }
+
+        private void SeedUserClaims(ApplicationDbContext context)
+        {
+            if (!context.UserClaims.Any())
+            {
+                var userClaims = ReadJson("userClaims.json").Deserialize<IEnumerable<IdentityUserClaim<int>>>();
+                context.UserClaims.AddRange(userClaims);
                 context.SaveChanges();
             }
         }

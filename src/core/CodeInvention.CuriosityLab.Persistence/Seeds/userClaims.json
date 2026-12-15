@@ -1,0 +1,1252 @@
+[
+  {
+    "userId": 1,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "1"
+  },
+  {
+    "userId": 1,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "james.smith1@curiositylab.local"
+  },
+  {
+    "userId": 1,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "James Smith"
+  },
+  {
+    "userId": 1,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 1,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "Admin"
+  },
+  {
+    "userId": 2,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "2"
+  },
+  {
+    "userId": 2,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "mary.johnson2@curiositylab.local"
+  },
+  {
+    "userId": 2,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Mary Johnson"
+  },
+  {
+    "userId": 2,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 2,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 3,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "3"
+  },
+  {
+    "userId": 3,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "john.williams3@curiositylab.local"
+  },
+  {
+    "userId": 3,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "John Williams"
+  },
+  {
+    "userId": 3,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 3,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 4,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "4"
+  },
+  {
+    "userId": 4,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "patricia.brown4@curiositylab.local"
+  },
+  {
+    "userId": 4,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Patricia Brown"
+  },
+  {
+    "userId": 4,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 4,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 5,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "5"
+  },
+  {
+    "userId": 5,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "robert.jones5@curiositylab.local"
+  },
+  {
+    "userId": 5,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Robert Jones"
+  },
+  {
+    "userId": 5,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 5,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 6,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "6"
+  },
+  {
+    "userId": 6,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "jennifer.garcia6@curiositylab.local"
+  },
+  {
+    "userId": 6,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Jennifer Garcia"
+  },
+  {
+    "userId": 6,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 6,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 7,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "7"
+  },
+  {
+    "userId": 7,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "michael.miller7@curiositylab.local"
+  },
+  {
+    "userId": 7,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Michael Miller"
+  },
+  {
+    "userId": 7,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 7,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 8,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "8"
+  },
+  {
+    "userId": 8,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "linda.davis8@curiositylab.local"
+  },
+  {
+    "userId": 8,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Linda Davis"
+  },
+  {
+    "userId": 8,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 8,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 9,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "9"
+  },
+  {
+    "userId": 9,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "william.rodriguez9@curiositylab.local"
+  },
+  {
+    "userId": 9,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "William Rodriguez"
+  },
+  {
+    "userId": 9,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 9,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 10,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "10"
+  },
+  {
+    "userId": 10,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "elizabeth.martinez10@curiositylab.local"
+  },
+  {
+    "userId": 10,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Elizabeth Martinez"
+  },
+  {
+    "userId": 10,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 10,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 11,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "11"
+  },
+  {
+    "userId": 11,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "david.hernandez11@curiositylab.local"
+  },
+  {
+    "userId": 11,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "David Hernandez"
+  },
+  {
+    "userId": 11,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 11,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 12,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "12"
+  },
+  {
+    "userId": 12,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "barbara.lopez12@curiositylab.local"
+  },
+  {
+    "userId": 12,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Barbara Lopez"
+  },
+  {
+    "userId": 12,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 12,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 13,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "13"
+  },
+  {
+    "userId": 13,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "richard.gonzalez13@curiositylab.local"
+  },
+  {
+    "userId": 13,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Richard Gonzalez"
+  },
+  {
+    "userId": 13,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 13,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 14,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "14"
+  },
+  {
+    "userId": 14,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "susan.wilson14@curiositylab.local"
+  },
+  {
+    "userId": 14,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Susan Wilson"
+  },
+  {
+    "userId": 14,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 14,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 15,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "15"
+  },
+  {
+    "userId": 15,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "joseph.anderson15@curiositylab.local"
+  },
+  {
+    "userId": 15,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Joseph Anderson"
+  },
+  {
+    "userId": 15,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 15,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 16,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "16"
+  },
+  {
+    "userId": 16,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "jessica.thomas16@curiositylab.local"
+  },
+  {
+    "userId": 16,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Jessica Thomas"
+  },
+  {
+    "userId": 16,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 16,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 17,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "17"
+  },
+  {
+    "userId": 17,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "thomas.taylor17@curiositylab.local"
+  },
+  {
+    "userId": 17,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Thomas Taylor"
+  },
+  {
+    "userId": 17,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 17,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 18,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "18"
+  },
+  {
+    "userId": 18,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "sarah.moore18@curiositylab.local"
+  },
+  {
+    "userId": 18,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Sarah Moore"
+  },
+  {
+    "userId": 18,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 18,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 19,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "19"
+  },
+  {
+    "userId": 19,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "charles.jackson19@curiositylab.local"
+  },
+  {
+    "userId": 19,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Charles Jackson"
+  },
+  {
+    "userId": 19,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 19,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 20,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "20"
+  },
+  {
+    "userId": 20,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "karen.martin20@curiositylab.local"
+  },
+  {
+    "userId": 20,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Karen Martin"
+  },
+  {
+    "userId": 20,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 20,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 21,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "21"
+  },
+  {
+    "userId": 21,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "christopher.lee21@curiositylab.local"
+  },
+  {
+    "userId": 21,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Christopher Lee"
+  },
+  {
+    "userId": 21,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 21,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 22,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "22"
+  },
+  {
+    "userId": 22,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "nancy.perez22@curiositylab.local"
+  },
+  {
+    "userId": 22,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Nancy Perez"
+  },
+  {
+    "userId": 22,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 22,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 23,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "23"
+  },
+  {
+    "userId": 23,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "daniel.thompson23@curiositylab.local"
+  },
+  {
+    "userId": 23,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Daniel Thompson"
+  },
+  {
+    "userId": 23,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 23,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 24,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "24"
+  },
+  {
+    "userId": 24,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "lisa.white24@curiositylab.local"
+  },
+  {
+    "userId": 24,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Lisa White"
+  },
+  {
+    "userId": 24,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 24,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 25,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "25"
+  },
+  {
+    "userId": 25,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "matthew.harris25@curiositylab.local"
+  },
+  {
+    "userId": 25,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Matthew Harris"
+  },
+  {
+    "userId": 25,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 25,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 26,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "26"
+  },
+  {
+    "userId": 26,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "betty.sanchez26@curiositylab.local"
+  },
+  {
+    "userId": 26,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Betty Sanchez"
+  },
+  {
+    "userId": 26,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 26,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 27,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "27"
+  },
+  {
+    "userId": 27,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "anthony.clark27@curiositylab.local"
+  },
+  {
+    "userId": 27,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Anthony Clark"
+  },
+  {
+    "userId": 27,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 27,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 28,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "28"
+  },
+  {
+    "userId": 28,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "margaret.ramirez28@curiositylab.local"
+  },
+  {
+    "userId": 28,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Margaret Ramirez"
+  },
+  {
+    "userId": 28,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 28,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 29,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "29"
+  },
+  {
+    "userId": 29,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "mark.lewis29@curiositylab.local"
+  },
+  {
+    "userId": 29,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Mark Lewis"
+  },
+  {
+    "userId": 29,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 29,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 30,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "30"
+  },
+  {
+    "userId": 30,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "sandra.robinson30@curiositylab.local"
+  },
+  {
+    "userId": 30,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Sandra Robinson"
+  },
+  {
+    "userId": 30,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 30,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 31,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "31"
+  },
+  {
+    "userId": 31,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "donald.walker31@curiositylab.local"
+  },
+  {
+    "userId": 31,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Donald Walker"
+  },
+  {
+    "userId": 31,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 31,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 32,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "32"
+  },
+  {
+    "userId": 32,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "ashley.young32@curiositylab.local"
+  },
+  {
+    "userId": 32,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Ashley Young"
+  },
+  {
+    "userId": 32,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 32,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 33,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "33"
+  },
+  {
+    "userId": 33,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "steven.allen33@curiositylab.local"
+  },
+  {
+    "userId": 33,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Steven Allen"
+  },
+  {
+    "userId": 33,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 33,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 34,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "34"
+  },
+  {
+    "userId": 34,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "kimberly.king34@curiositylab.local"
+  },
+  {
+    "userId": 34,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Kimberly King"
+  },
+  {
+    "userId": 34,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 34,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 35,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "35"
+  },
+  {
+    "userId": 35,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "paul.wright35@curiositylab.local"
+  },
+  {
+    "userId": 35,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Paul Wright"
+  },
+  {
+    "userId": 35,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 35,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 36,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "36"
+  },
+  {
+    "userId": 36,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "emily.scott36@curiositylab.local"
+  },
+  {
+    "userId": 36,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Emily Scott"
+  },
+  {
+    "userId": 36,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 36,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 37,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "37"
+  },
+  {
+    "userId": 37,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "andrew.torres37@curiositylab.local"
+  },
+  {
+    "userId": 37,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Andrew Torres"
+  },
+  {
+    "userId": 37,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 37,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 38,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "38"
+  },
+  {
+    "userId": 38,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "donna.nguyen38@curiositylab.local"
+  },
+  {
+    "userId": 38,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Donna Nguyen"
+  },
+  {
+    "userId": 38,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 38,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 39,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "39"
+  },
+  {
+    "userId": 39,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "joshua.hill39@curiositylab.local"
+  },
+  {
+    "userId": 39,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Joshua Hill"
+  },
+  {
+    "userId": 39,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 39,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 40,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "40"
+  },
+  {
+    "userId": 40,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "michelle.flores40@curiositylab.local"
+  },
+  {
+    "userId": 40,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Michelle Flores"
+  },
+  {
+    "userId": 40,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 40,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 41,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "41"
+  },
+  {
+    "userId": 41,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "kenneth.green41@curiositylab.local"
+  },
+  {
+    "userId": 41,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Kenneth Green"
+  },
+  {
+    "userId": 41,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 41,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 42,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "42"
+  },
+  {
+    "userId": 42,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "dorothy.adams42@curiositylab.local"
+  },
+  {
+    "userId": 42,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Dorothy Adams"
+  },
+  {
+    "userId": 42,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 42,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 43,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "43"
+  },
+  {
+    "userId": 43,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "kevin.nelson43@curiositylab.local"
+  },
+  {
+    "userId": 43,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Kevin Nelson"
+  },
+  {
+    "userId": 43,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 43,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 44,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "44"
+  },
+  {
+    "userId": 44,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "carol.baker44@curiositylab.local"
+  },
+  {
+    "userId": 44,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Carol Baker"
+  },
+  {
+    "userId": 44,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 44,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 45,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "45"
+  },
+  {
+    "userId": 45,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "brian.hall45@curiositylab.local"
+  },
+  {
+    "userId": 45,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Brian Hall"
+  },
+  {
+    "userId": 45,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 45,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 46,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "46"
+  },
+  {
+    "userId": 46,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "amanda.rivera46@curiositylab.local"
+  },
+  {
+    "userId": 46,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Amanda Rivera"
+  },
+  {
+    "userId": 46,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 46,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 47,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "47"
+  },
+  {
+    "userId": 47,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "george.campbell47@curiositylab.local"
+  },
+  {
+    "userId": 47,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "George Campbell"
+  },
+  {
+    "userId": 47,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 47,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 48,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "48"
+  },
+  {
+    "userId": 48,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "melissa.mitchell48@curiositylab.local"
+  },
+  {
+    "userId": 48,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Melissa Mitchell"
+  },
+  {
+    "userId": 48,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 48,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 49,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "49"
+  },
+  {
+    "userId": 49,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "edward.carter49@curiositylab.local"
+  },
+  {
+    "userId": 49,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Edward Carter"
+  },
+  {
+    "userId": 49,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 49,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  },
+  {
+    "userId": 50,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "claimValue": "50"
+  },
+  {
+    "userId": 50,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "claimValue": "deborah.roberts50@curiositylab.local"
+  },
+  {
+    "userId": 50,
+    "claimType": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "claimValue": "Deborah Roberts"
+  },
+  {
+    "userId": 50,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "claimValue": "pwd"
+  },
+  {
+    "userId": 50,
+    "claimType": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "claimValue": "User"
+  }
+]

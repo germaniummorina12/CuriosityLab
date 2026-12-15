@@ -11,6 +11,10 @@ namespace CodeInvention.CuriosityLab.Infrastructure
             services.AddHttpContextAccessor();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
+            services.AddHttpClient<ICaptchaService, CaptchaService>(client =>
+            {
+                client.BaseAddress = new Uri("https://www.google.com/");
+            });
             return services;
         }
     }

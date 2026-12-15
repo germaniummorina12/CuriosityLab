@@ -10,7 +10,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
 {
     public class Register
     {
-        public record Command(string name, string email, int? age, string password, string city, string street, string postalCode) : IRequest
+        public record Command(string name, string email, int? age, string password, string city, string street, string postalCode, string captchaToken) : IRequest
         {
             public User ToEntity()
             {
@@ -56,7 +56,6 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
 
             public async Task Handle(Command request, CancellationToken cancellationToken)
             {
-
                 var user = request.ToEntity();
                 var createUserResult = await _userManager.CreateAsync(user, request.password);
                 if (createUserResult.Succeeded)
@@ -69,11 +68,19 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
         public class CommandValidator : AbstractValidator<Command>
         {
             private readonly IApplicationDbContext _context;
-            public CommandValidator(IApplicationDbContext context)
+            private readonly ICaptchaService _captchaService;
+            public CommandValidator(IApplicationDbContext context, ICaptchaService captchaService)
             {
                 _context = context;
+                _captchaService = captchaService;
                 RuleLevelCascadeMode = CascadeMode.Stop;
                 //ClassLevelCascadeMode = CascadeMode.Stop;
+
+                RuleFor(user => user.captchaToken)
+                    .NotEmpty()
+                    .WithMessage("Captcha is required")
+                    .Must((token) => _captchaService.VerifyAsync(token).GetAwaiter().GetResult())
+                    .WithMessage("Captcha verification failed");
 
                 RuleFor(user => user.name)
                     .NotEmpty()

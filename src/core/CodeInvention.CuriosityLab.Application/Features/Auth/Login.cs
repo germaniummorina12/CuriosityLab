@@ -1,4 +1,5 @@
-﻿using CodeInvention.CuriosityLab.Domain.Entities;
+﻿using CodeInvention.CuriosityLab.Application.Common.Abstractions;
+using CodeInvention.CuriosityLab.Domain.Entities;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -7,7 +8,7 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
 {
     public class Login
     {
-        public record Command(string email, string password) : IRequest<Response>;
+        public record Command(string email, string password, string captchaToken) : IRequest<Response>;
 
         public class CommandHandler : IRequestHandler<Command, Response>
         {
@@ -33,10 +34,18 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
         public class CommandValidator : AbstractValidator<Command>
         {
             private readonly UserManager<User> _userManager;
-            public CommandValidator(UserManager<User> userManager)
+            private readonly ICaptchaService _captchaService;
+            public CommandValidator(UserManager<User> userManager, ICaptchaService captchaService)
             {
                 _userManager = userManager;
+                _captchaService = captchaService;
                 RuleLevelCascadeMode = CascadeMode.Stop;
+
+                RuleFor(user => user.captchaToken)
+                    .NotEmpty()
+                    .WithMessage("Captcha is required")
+                    .Must((token) => _captchaService.VerifyAsync(token).GetAwaiter().GetResult())
+                    .WithMessage("Captcha verification failed");
 
                 RuleFor(command => command.email)
                     .NotEmpty().WithMessage("Email is required");

@@ -12,6 +12,7 @@
     <None Remove="Seeds\templates.json" />
     <None Remove="Seeds\userRoles.json" />
     <None Remove="Seeds\users.json" />
+    <None Remove="Seeds\userClaims.json" />
   </ItemGroup>
 
   <ItemGroup>
@@ -20,6 +21,7 @@
     <EmbeddedResource Include="Seeds\templates.json" />
     <EmbeddedResource Include="Seeds\userRoles.json" />
     <EmbeddedResource Include="Seeds\users.json" />
+    <EmbeddedResource Include="Seeds\userClaims.json" />
   </ItemGroup>
 
   <ItemGroup>

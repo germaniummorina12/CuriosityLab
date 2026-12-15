@@ -1,8 +1,13 @@
 [
   {
     "name": "James Smith",
+    "email": "james.smith1@curiositylab.local",
+    "userName": "james.smith1@curiositylab.local",
+    "normalizedEmail": "JAMES.SMITH1@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "JAMES.SMITH1@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 20,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -23,8 +28,13 @@
   },
   {
     "name": "Mary Johnson",
+    "email": "mary.johnson2@curiositylab.local",
+    "userName": "mary.johnson2@curiositylab.local",
+    "normalizedEmail": "MARY.JOHNSON2@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MARY.JOHNSON2@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 21,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -45,8 +55,13 @@
   },
   {
     "name": "John Williams",
+    "email": "john.williams3@curiositylab.local",
+    "userName": "john.williams3@curiositylab.local",
+    "normalizedEmail": "JOHN.WILLIAMS3@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "JOHN.WILLIAMS3@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 22,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -67,8 +82,13 @@
   },
   {
     "name": "Patricia Brown",
+    "email": "patricia.brown4@curiositylab.local",
+    "userName": "patricia.brown4@curiositylab.local",
+    "normalizedEmail": "PATRICIA.BROWN4@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "PATRICIA.BROWN4@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 23,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -89,8 +109,13 @@
   },
   {
     "name": "Robert Jones",
+    "email": "robert.jones5@curiositylab.local",
+    "userName": "robert.jones5@curiositylab.local",
+    "normalizedEmail": "ROBERT.JONES5@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "ROBERT.JONES5@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 24,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -115,8 +140,13 @@
   },
   {
     "name": "Jennifer Garcia",
+    "email": "jennifer.garcia6@curiositylab.local",
+    "userName": "jennifer.garcia6@curiositylab.local",
+    "normalizedEmail": "JENNIFER.GARCIA6@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "JENNIFER.GARCIA6@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 25,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -137,8 +167,13 @@
   },
   {
     "name": "Michael Miller",
+    "email": "michael.miller7@curiositylab.local",
+    "userName": "michael.miller7@curiositylab.local",
+    "normalizedEmail": "MICHAEL.MILLER7@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MICHAEL.MILLER7@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 26,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -159,8 +194,13 @@
   },
   {
     "name": "Linda Davis",
+    "email": "linda.davis8@curiositylab.local",
+    "userName": "linda.davis8@curiositylab.local",
+    "normalizedEmail": "LINDA.DAVIS8@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "LINDA.DAVIS8@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 27,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -181,8 +221,13 @@
   },
   {
     "name": "William Rodriguez",
+    "email": "william.rodriguez9@curiositylab.local",
+    "userName": "william.rodriguez9@curiositylab.local",
+    "normalizedEmail": "WILLIAM.RODRIGUEZ9@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "WILLIAM.RODRIGUEZ9@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 28,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -203,8 +248,13 @@
   },
   {
     "name": "Elizabeth Martinez",
+    "email": "elizabeth.martinez10@curiositylab.local",
+    "userName": "elizabeth.martinez10@curiositylab.local",
+    "normalizedEmail": "ELIZABETH.MARTINEZ10@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "ELIZABETH.MARTINEZ10@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 29,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -229,8 +279,13 @@
   },
   {
     "name": "David Hernandez",
+    "email": "david.hernandez11@curiositylab.local",
+    "userName": "david.hernandez11@curiositylab.local",
+    "normalizedEmail": "DAVID.HERNANDEZ11@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "DAVID.HERNANDEZ11@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 30,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -251,8 +306,13 @@
   },
   {
     "name": "Barbara Lopez",
+    "email": "barbara.lopez12@curiositylab.local",
+    "userName": "barbara.lopez12@curiositylab.local",
+    "normalizedEmail": "BARBARA.LOPEZ12@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "BARBARA.LOPEZ12@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 31,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -273,8 +333,13 @@
   },
   {
     "name": "Richard Gonzalez",
+    "email": "richard.gonzalez13@curiositylab.local",
+    "userName": "richard.gonzalez13@curiositylab.local",
+    "normalizedEmail": "RICHARD.GONZALEZ13@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "RICHARD.GONZALEZ13@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 32,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -295,8 +360,13 @@
   },
   {
     "name": "Susan Wilson",
+    "email": "susan.wilson14@curiositylab.local",
+    "userName": "susan.wilson14@curiositylab.local",
+    "normalizedEmail": "SUSAN.WILSON14@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "SUSAN.WILSON14@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 33,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -317,8 +387,13 @@
   },
   {
     "name": "Joseph Anderson",
+    "email": "joseph.anderson15@curiositylab.local",
+    "userName": "joseph.anderson15@curiositylab.local",
+    "normalizedEmail": "JOSEPH.ANDERSON15@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "JOSEPH.ANDERSON15@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 34,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -343,8 +418,13 @@
   },
   {
     "name": "Jessica Thomas",
+    "email": "jessica.thomas16@curiositylab.local",
+    "userName": "jessica.thomas16@curiositylab.local",
+    "normalizedEmail": "JESSICA.THOMAS16@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "JESSICA.THOMAS16@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 35,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -365,8 +445,13 @@
   },
   {
     "name": "Thomas Taylor",
+    "email": "thomas.taylor17@curiositylab.local",
+    "userName": "thomas.taylor17@curiositylab.local",
+    "normalizedEmail": "THOMAS.TAYLOR17@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "THOMAS.TAYLOR17@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 36,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -387,8 +472,13 @@
   },
   {
     "name": "Sarah Moore",
+    "email": "sarah.moore18@curiositylab.local",
+    "userName": "sarah.moore18@curiositylab.local",
+    "normalizedEmail": "SARAH.MOORE18@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "SARAH.MOORE18@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 37,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -409,8 +499,13 @@
   },
   {
     "name": "Charles Jackson",
+    "email": "charles.jackson19@curiositylab.local",
+    "userName": "charles.jackson19@curiositylab.local",
+    "normalizedEmail": "CHARLES.JACKSON19@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "CHARLES.JACKSON19@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 38,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -431,8 +526,13 @@
   },
   {
     "name": "Karen Martin",
+    "email": "karen.martin20@curiositylab.local",
+    "userName": "karen.martin20@curiositylab.local",
+    "normalizedEmail": "KAREN.MARTIN20@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "KAREN.MARTIN20@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 39,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -457,8 +557,13 @@
   },
   {
     "name": "Christopher Lee",
+    "email": "christopher.lee21@curiositylab.local",
+    "userName": "christopher.lee21@curiositylab.local",
+    "normalizedEmail": "CHRISTOPHER.LEE21@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "CHRISTOPHER.LEE21@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 40,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -479,8 +584,13 @@
   },
   {
     "name": "Nancy Perez",
+    "email": "nancy.perez22@curiositylab.local",
+    "userName": "nancy.perez22@curiositylab.local",
+    "normalizedEmail": "NANCY.PEREZ22@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "NANCY.PEREZ22@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 41,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -501,8 +611,13 @@
   },
   {
     "name": "Daniel Thompson",
+    "email": "daniel.thompson23@curiositylab.local",
+    "userName": "daniel.thompson23@curiositylab.local",
+    "normalizedEmail": "DANIEL.THOMPSON23@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "DANIEL.THOMPSON23@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 42,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -523,8 +638,13 @@
   },
   {
     "name": "Lisa White",
+    "email": "lisa.white24@curiositylab.local",
+    "userName": "lisa.white24@curiositylab.local",
+    "normalizedEmail": "LISA.WHITE24@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "LISA.WHITE24@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 43,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -545,8 +665,13 @@
   },
   {
     "name": "Matthew Harris",
+    "email": "matthew.harris25@curiositylab.local",
+    "userName": "matthew.harris25@curiositylab.local",
+    "normalizedEmail": "MATTHEW.HARRIS25@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MATTHEW.HARRIS25@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 44,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -571,8 +696,13 @@
   },
   {
     "name": "Betty Sanchez",
+    "email": "betty.sanchez26@curiositylab.local",
+    "userName": "betty.sanchez26@curiositylab.local",
+    "normalizedEmail": "BETTY.SANCHEZ26@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "BETTY.SANCHEZ26@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 45,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -593,8 +723,13 @@
   },
   {
     "name": "Anthony Clark",
+    "email": "anthony.clark27@curiositylab.local",
+    "userName": "anthony.clark27@curiositylab.local",
+    "normalizedEmail": "ANTHONY.CLARK27@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "ANTHONY.CLARK27@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 46,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -615,8 +750,13 @@
   },
   {
     "name": "Margaret Ramirez",
+    "email": "margaret.ramirez28@curiositylab.local",
+    "userName": "margaret.ramirez28@curiositylab.local",
+    "normalizedEmail": "MARGARET.RAMIREZ28@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MARGARET.RAMIREZ28@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 47,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -637,8 +777,13 @@
   },
   {
     "name": "Mark Lewis",
+    "email": "mark.lewis29@curiositylab.local",
+    "userName": "mark.lewis29@curiositylab.local",
+    "normalizedEmail": "MARK.LEWIS29@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MARK.LEWIS29@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 48,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -659,8 +804,13 @@
   },
   {
     "name": "Sandra Robinson",
+    "email": "sandra.robinson30@curiositylab.local",
+    "userName": "sandra.robinson30@curiositylab.local",
+    "normalizedEmail": "SANDRA.ROBINSON30@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "SANDRA.ROBINSON30@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 49,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -685,8 +835,13 @@
   },
   {
     "name": "Donald Walker",
+    "email": "donald.walker31@curiositylab.local",
+    "userName": "donald.walker31@curiositylab.local",
+    "normalizedEmail": "DONALD.WALKER31@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "DONALD.WALKER31@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 50,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -707,8 +862,13 @@
   },
   {
     "name": "Ashley Young",
+    "email": "ashley.young32@curiositylab.local",
+    "userName": "ashley.young32@curiositylab.local",
+    "normalizedEmail": "ASHLEY.YOUNG32@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "ASHLEY.YOUNG32@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 51,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -729,8 +889,13 @@
   },
   {
     "name": "Steven Allen",
+    "email": "steven.allen33@curiositylab.local",
+    "userName": "steven.allen33@curiositylab.local",
+    "normalizedEmail": "STEVEN.ALLEN33@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "STEVEN.ALLEN33@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 52,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -751,8 +916,13 @@
   },
   {
     "name": "Kimberly King",
+    "email": "kimberly.king34@curiositylab.local",
+    "userName": "kimberly.king34@curiositylab.local",
+    "normalizedEmail": "KIMBERLY.KING34@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "KIMBERLY.KING34@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 53,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -773,8 +943,13 @@
   },
   {
     "name": "Paul Wright",
+    "email": "paul.wright35@curiositylab.local",
+    "userName": "paul.wright35@curiositylab.local",
+    "normalizedEmail": "PAUL.WRIGHT35@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "PAUL.WRIGHT35@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 54,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -799,8 +974,13 @@
   },
   {
     "name": "Emily Scott",
+    "email": "emily.scott36@curiositylab.local",
+    "userName": "emily.scott36@curiositylab.local",
+    "normalizedEmail": "EMILY.SCOTT36@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "EMILY.SCOTT36@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 55,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -821,8 +1001,13 @@
   },
   {
     "name": "Andrew Torres",
+    "email": "andrew.torres37@curiositylab.local",
+    "userName": "andrew.torres37@curiositylab.local",
+    "normalizedEmail": "ANDREW.TORRES37@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "ANDREW.TORRES37@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 56,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -843,8 +1028,13 @@
   },
   {
     "name": "Donna Nguyen",
+    "email": "donna.nguyen38@curiositylab.local",
+    "userName": "donna.nguyen38@curiositylab.local",
+    "normalizedEmail": "DONNA.NGUYEN38@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "DONNA.NGUYEN38@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 57,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -865,8 +1055,13 @@
   },
   {
     "name": "Joshua Hill",
+    "email": "joshua.hill39@curiositylab.local",
+    "userName": "joshua.hill39@curiositylab.local",
+    "normalizedEmail": "JOSHUA.HILL39@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "JOSHUA.HILL39@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 58,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -887,8 +1082,13 @@
   },
   {
     "name": "Michelle Flores",
+    "email": "michelle.flores40@curiositylab.local",
+    "userName": "michelle.flores40@curiositylab.local",
+    "normalizedEmail": "MICHELLE.FLORES40@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MICHELLE.FLORES40@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 59,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -913,8 +1113,13 @@
   },
   {
     "name": "Kenneth Green",
+    "email": "kenneth.green41@curiositylab.local",
+    "userName": "kenneth.green41@curiositylab.local",
+    "normalizedEmail": "KENNETH.GREEN41@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "KENNETH.GREEN41@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 20,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -935,8 +1140,13 @@
   },
   {
     "name": "Dorothy Adams",
+    "email": "dorothy.adams42@curiositylab.local",
+    "userName": "dorothy.adams42@curiositylab.local",
+    "normalizedEmail": "DOROTHY.ADAMS42@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "DOROTHY.ADAMS42@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 21,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -957,8 +1167,13 @@
   },
   {
     "name": "Kevin Nelson",
+    "email": "kevin.nelson43@curiositylab.local",
+    "userName": "kevin.nelson43@curiositylab.local",
+    "normalizedEmail": "KEVIN.NELSON43@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "KEVIN.NELSON43@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 22,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -979,8 +1194,13 @@
   },
   {
     "name": "Carol Baker",
+    "email": "carol.baker44@curiositylab.local",
+    "userName": "carol.baker44@curiositylab.local",
+    "normalizedEmail": "CAROL.BAKER44@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "CAROL.BAKER44@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 23,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -1001,8 +1221,13 @@
   },
   {
     "name": "Brian Hall",
+    "email": "brian.hall45@curiositylab.local",
+    "userName": "brian.hall45@curiositylab.local",
+    "normalizedEmail": "BRIAN.HALL45@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "BRIAN.HALL45@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 24,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -1027,8 +1252,13 @@
   },
   {
     "name": "Amanda Rivera",
+    "email": "amanda.rivera46@curiositylab.local",
+    "userName": "amanda.rivera46@curiositylab.local",
+    "normalizedEmail": "AMANDA.RIVERA46@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "AMANDA.RIVERA46@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 25,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -1049,8 +1279,13 @@
   },
   {
     "name": "George Campbell",
+    "email": "george.campbell47@curiositylab.local",
+    "userName": "george.campbell47@curiositylab.local",
+    "normalizedEmail": "GEORGE.CAMPBELL47@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "GEORGE.CAMPBELL47@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 26,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -1071,8 +1306,13 @@
   },
   {
     "name": "Melissa Mitchell",
+    "email": "melissa.mitchell48@curiositylab.local",
+    "userName": "melissa.mitchell48@curiositylab.local",
+    "normalizedEmail": "MELISSA.MITCHELL48@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "MELISSA.MITCHELL48@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 27,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -1093,8 +1333,13 @@
   },
   {
     "name": "Edward Carter",
+    "email": "edward.carter49@curiositylab.local",
+    "userName": "edward.carter49@curiositylab.local",
+    "normalizedEmail": "EDWARD.CARTER49@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "EDWARD.CARTER49@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 28,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
@@ -1115,8 +1360,13 @@
   },
   {
     "name": "Deborah Roberts",
+    "email": "deborah.roberts50@curiositylab.local",
+    "userName": "deborah.roberts50@curiositylab.local",
+    "normalizedEmail": "DEBORAH.ROBERTS50@CURIOSITYLAB.LOCAL",
+    "normalizedUserName": "DEBORAH.ROBERTS50@CURIOSITYLAB.LOCAL",
+    "emailConfirmed": true,
     "age": 29,
-    "passwordHash": "AQAAAAIAAYagAAAAEImdM1dBhZw9T7QHLbV01f3pIAepy0YHpWbaT18TsisCNbzu4xI2jUpgzlUSRdtbsg==",
+    "passwordHash": "AQAAAAIAAYagAAAAEFteCr8DB6pDvyBxaB6zJRcu+JvbrgNaAm489OFkwMuuBN7AkE90mePqIYOp2g4N1g==",
     "contacts": [
       {
         "contactTypeId": 1,
