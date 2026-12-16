@@ -30,5 +30,56 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             await Mediator.Send(new Logout.Command());
             return NoContent();
         }
+
+        [HttpPost("enable2fa")]
+        public async Task<IActionResult> Enable2Fa()
+        {
+            var result = await Mediator.Send(new Enable2Fa.Command());
+            return Ok(result);
+        }
+
+        [HttpPost("disable2fa")]
+        public async Task<IActionResult> Disable2Fa()
+        {
+            var result = await Mediator.Send(new Disable2Fa.Command());
+            return Ok(result);
+        }
+
+        [HttpPost("verify2fa")]
+        public async Task<IActionResult> Verify2Fa(Verify2Fa.Command command)
+        {
+            var result = await Mediator.Send(command);
+            return Ok(result);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("loginwith2fa")]
+        public async Task<IActionResult> LoginWith2Fa(LoginWith2Fa.Command command)
+        {
+            var result = await Mediator.Send(command);
+            return Ok(result);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("loginwithrecoverycode")]
+        public async Task<IActionResult> LoginWithRecoveryCode(LoginWithRecoveryCode.Command command)
+        {
+            var result = await Mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpPost("regeneraterecoverycodes")]
+        public async Task<IActionResult> RegenerateRecoveryCodes()
+        {
+            var result = await Mediator.Send(new RegenerateRecoveryCodes.Command());
+            return Ok(result);
+        }
+
+        [HttpGet("2fa-status")]
+        public async Task<IActionResult> GetTwoFactorStatus()
+        {
+            var result = await Mediator.Send(new GetTwoFactorStatus.Query());
+            return Ok(result);
+        }
     }
 }

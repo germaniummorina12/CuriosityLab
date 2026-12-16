@@ -22,14 +22,19 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
             }
             public async Task<Response> Handle(Command request, CancellationToken cancellationToken)
             {
-                var user = await _userManager.FindByEmailAsync(request.email.Trim());
+                var user = await _userManager.FindByEmailAsync(request.email.Trim().ToLower());
+                GenerateToken.Response result = null;
 
-                var result = await _mediator.Send(new GenerateToken.Command(user));
+                if (user != null && !user.TwoFactorEnabled)
+                {
 
-                return new Response(user.Email, result);
+                    result = await _mediator.Send(new GenerateToken.Command(user));
+                }
+
+                return new Response(user.Email, user.TwoFactorEnabled, result);
             }
         }
-        public record Response(string email, GenerateToken.Response result);
+        public record Response(string email, bool isTwoFactor, GenerateToken.Response result);
 
         public class CommandValidator : AbstractValidator<Command>
         {
@@ -56,9 +61,21 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
                 RuleFor(command => command)
                     .Must((command, cancellationToken) =>
                         {
-                            var user = _userManager.FindByEmailAsync(command.email.Trim()).GetAwaiter().GetResult();
-                            if (user == null) return false;
-                            return _userManager.CheckPasswordAsync(user, command.password).GetAwaiter().GetResult();
+                            var user = _userManager.FindByEmailAsync(command.email.Trim().ToLower()).GetAwaiter().GetResult();
+                            return user != null && !_userManager.IsLockedOutAsync(user).GetAwaiter().GetResult();
+                        })
+                    .WithMessage("Account is temporarily locked due to too many failed attempts. Try again later.")
+                    .Must((command, cancellationToken) =>
+                        {
+                            var user = _userManager.FindByEmailAsync(command.email.Trim().ToLower()).GetAwaiter().GetResult();
+                            var isValid = _userManager.CheckPasswordAsync(user, command.password).GetAwaiter().GetResult();
+
+                            if (isValid)
+                                _userManager.ResetAccessFailedCountAsync(user).GetAwaiter().GetResult();
+                            else
+                                _userManager.AccessFailedAsync(user).GetAwaiter().GetResult();
+
+                            return isValid;
                         })
                     .WithMessage("Invalid email or password.");
             }

@@ -69,10 +69,12 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
         {
             private readonly IApplicationDbContext _context;
             private readonly ICaptchaService _captchaService;
-            public CommandValidator(IApplicationDbContext context, ICaptchaService captchaService)
+            private readonly UserManager<User> _userManager;
+            public CommandValidator(IApplicationDbContext context, ICaptchaService captchaService, UserManager<User> userManager)
             {
                 _context = context;
                 _captchaService = captchaService;
+                _userManager = userManager;
                 RuleLevelCascadeMode = CascadeMode.Stop;
                 //ClassLevelCascadeMode = CascadeMode.Stop;
 
@@ -97,11 +99,23 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
                    })
                    .WithMessage("This email is used for another account");
 
+                var passwordErrors = new List<string>();
+
                 RuleFor(user => user.password)
                     .NotEmpty()
                     .WithMessage("Password is Required")
-                    .MinimumLength(8)
-                    .WithMessage("Password should be atleast 8 characters long");
+                    .Must((password) =>
+                    {
+                        passwordErrors = _userManager.PasswordValidators
+                            .Select(validator => validator.ValidateAsync(_userManager, null, password).GetAwaiter().GetResult())
+                            .Where(result => !result.Succeeded)
+                            .SelectMany(result => result.Errors)
+                            .Select(error => error.Description)
+                            .ToList();
+
+                        return passwordErrors.Count == 0;
+                    })
+                    .WithMessage(_ => string.Join(" ", passwordErrors));
             }
         }
     }
