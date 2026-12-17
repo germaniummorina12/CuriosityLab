@@ -46,12 +46,14 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
 
         public class CommandHandler : IRequestHandler<Command>
         {
+            private readonly IApplicationDbContext _context;
             private UserManager<User> _userManager;
             private IMediator _mediator;
-            public CommandHandler(UserManager<User> userManager, IMediator mediator)
+            public CommandHandler(UserManager<User> userManager, IMediator mediator, IApplicationDbContext context)
             {
                 _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
                 _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
+                _context = context ?? throw new ArgumentNullException(nameof(context));
             }
 
             public async Task Handle(Command request, CancellationToken cancellationToken)
@@ -60,9 +62,13 @@ namespace CodeInvention.CuriosityLab.Application.Features.Auth
                 var createUserResult = await _userManager.CreateAsync(user, request.password);
                 if (createUserResult.Succeeded)
                 {
+                    var confirmationToken = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                    _context.UserRoles.Add(new UserRole { UserId = user.Id, RoleId = (int)RoleEnum.User });
+                    await _context.SaveChangesAsync(cancellationToken);
                     await _mediator.Send(new GenerateUserClaim.Command(user.Id));
-                    await _mediator.Publish(new SendEmailNotification.Notification(user.Id, request.email, "", user.Name), cancellationToken);
+                    await _mediator.Publish(new SendEmailConfirmation.Notification(user.Email, confirmationToken), cancellationToken);
                 }
+
             }
         }
         public class CommandValidator : AbstractValidator<Command>

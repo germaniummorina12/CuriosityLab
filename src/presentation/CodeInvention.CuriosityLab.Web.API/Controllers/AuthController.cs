@@ -81,5 +81,29 @@ namespace CodeInvention.CuriosityLab.Web.API.Controllers
             var result = await Mediator.Send(new GetTwoFactorStatus.Query());
             return Ok(result);
         }
+
+        [AllowAnonymous]
+        [HttpPost("confirmemail")]
+        public async Task<IActionResult> Confirm(Confirm.Command command)
+        {
+            await Mediator.Send(command);
+            return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpPost("forgotpassword")]
+        public async Task<IActionResult> ForgotPassword(ForgotPassword.Command command)
+        {
+            await Mediator.Send(command);
+            return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpPost("resetpassword")]
+        public async Task<IActionResult> ResetPassword(ResetPassword.Command command)
+        {
+            await Mediator.Send(command);
+            return NoContent();
+        }
     }
 }
